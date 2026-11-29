@@ -1,0 +1,36 @@
+import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { StyleSheet } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SmartPosProvider } from '@/context/SmartPosContext';
+import { colors } from '@/theme/colors';
+
+export default function RootLayout() {
+  return (
+    <GestureHandlerRootView style={styles.root}>
+      <SafeAreaProvider>
+        <SmartPosProvider>
+          <StatusBar style="dark" />
+          <Stack screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="(tabs)" />
+            <Stack.Screen
+              name="receipt"
+              options={{
+                headerShown: true,
+                title: 'Reçu',
+                headerStyle: { backgroundColor: colors.sand },
+                headerTintColor: colors.forest,
+                presentation: 'modal',
+              }}
+            />
+          </Stack>
+        </SmartPosProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1 },
+});
