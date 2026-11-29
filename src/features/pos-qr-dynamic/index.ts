@@ -1,1 +1,6 @@
-export { STATUS_LABELS_FR, statusColor } from './statusLabels';
+/** Feature QR Dynamique MPM — orchestration via vortexPosService. */
+export { StatusBadge } from '@/components/StatusBadge';
+export {
+  createDynamicPayment,
+  simulateDynamicPayerFlow,
+} from '@/services/vortex-pispi';

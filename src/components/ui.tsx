@@ -7,7 +7,6 @@ import {
   TextInput,
   View,
   type TextInputProps,
-  type TextStyle,
   type ViewStyle,
 } from 'react-native';
 import { colors } from '@/theme/colors';
@@ -49,26 +48,6 @@ export function Body({
   );
 }
 
-export function MoneyText({
-  children,
-  size = 'md',
-}: {
-  children: string;
-  size?: 'sm' | 'md' | 'lg' | 'xl';
-}) {
-  const sizeStyle: TextStyle =
-    size === 'xl'
-      ? styles.moneyXl
-      : size === 'lg'
-        ? styles.moneyLg
-        : size === 'sm'
-          ? styles.moneySm
-          : styles.moneyMd;
-  return (
-    <Text style={[styles.money, sizeStyle, tabularNumsStyle]}>{children}</Text>
-  );
-}
-
 export function Button({
   label,
   onPress,
@@ -99,13 +78,19 @@ export function Button({
       ]}
     >
       {loading ? (
-        <ActivityIndicator color={variant === 'secondary' || variant === 'ghost' ? colors.forest : colors.white} />
+        <ActivityIndicator
+          color={
+            variant === 'secondary' || variant === 'ghost'
+              ? colors.forest
+              : colors.white
+          }
+        />
       ) : (
         <Text
           style={[
             styles.btnLabel,
-            (variant === 'secondary' || variant === 'ghost') && styles.btnLabelDark,
-            variant === 'danger' && styles.btnLabelLight,
+            (variant === 'secondary' || variant === 'ghost') &&
+              styles.btnLabelDark,
           ]}
         >
           {label}
@@ -115,34 +100,18 @@ export function Button({
   );
 }
 
-export function Field({
-  label,
-  ...props
-}: { label: string } & TextInputProps) {
+export function Field({ label, ...props }: { label: string } & TextInputProps) {
   return (
     <View style={styles.field}>
       <Text style={styles.fieldLabel}>{label}</Text>
       <TextInput
         placeholderTextColor={colors.inkMuted}
-        style={[styles.input, props.keyboardType === 'numeric' && tabularNumsStyle]}
+        style={[
+          styles.input,
+          props.keyboardType === 'numeric' && tabularNumsStyle,
+        ]}
         {...props}
       />
-    </View>
-  );
-}
-
-export function Badge({
-  label,
-  bg,
-  fg,
-}: {
-  label: string;
-  bg: string;
-  fg: string;
-}) {
-  return (
-    <View style={[styles.badge, { backgroundColor: bg }]}>
-      <Text style={[styles.badgeText, { color: fg }]}>{label}</Text>
     </View>
   );
 }
@@ -152,7 +121,7 @@ export function Banner({
   children,
 }: {
   tone: 'info' | 'danger' | 'success' | 'warning';
-  children: string;
+  children: React.ReactNode;
 }) {
   const map = {
     info: { bg: colors.pendingSoft, fg: colors.pending },
@@ -167,90 +136,51 @@ export function Banner({
   );
 }
 
-export function RowLink({
-  title,
-  subtitle,
-  onPress,
-  right,
-}: {
-  title: string;
-  subtitle?: string;
-  onPress: () => void;
-  right?: React.ReactNode;
-}) {
-  return (
-    <Pressable
-      onPress={onPress}
-      style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}
-    >
-      <View style={styles.rowText}>
-        <Text style={styles.rowTitle}>{title}</Text>
-        {subtitle ? <Text style={styles.rowSub}>{subtitle}</Text> : null}
-      </View>
-      {right}
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: colors.sand,
-    paddingHorizontal: 20,
-    paddingTop: 12,
-    paddingBottom: 28,
+    paddingHorizontal: 16,
+    paddingTop: 8,
+    paddingBottom: 20,
   },
   brandBlock: {
-    marginBottom: 16,
-    paddingBottom: 12,
+    marginBottom: 12,
+    paddingBottom: 10,
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
   },
   brand: {
-    fontSize: 28,
-    fontWeight: '700',
+    fontSize: 26,
+    fontWeight: '800',
     color: colors.forest,
     letterSpacing: -0.5,
   },
   brandSub: {
     marginTop: 2,
-    fontSize: 12,
-    fontWeight: '600',
+    fontSize: 11,
+    fontWeight: '700',
     color: colors.gold,
     letterSpacing: 0.6,
     textTransform: 'uppercase',
   },
-  pageSub: {
-    marginTop: 8,
-    fontSize: 14,
-    color: colors.inkMuted,
-  },
+  pageSub: { marginTop: 6, fontSize: 13, color: colors.inkMuted },
   title: {
-    fontSize: 22,
-    fontWeight: '700',
+    fontSize: 20,
+    fontWeight: '800',
     color: colors.ink,
-    marginBottom: 8,
+    marginBottom: 6,
   },
   body: {
-    fontSize: 15,
-    lineHeight: 22,
+    fontSize: 14,
+    lineHeight: 20,
     color: colors.ink,
-    marginBottom: 12,
+    marginBottom: 10,
   },
-  bodyMuted: {
-    color: colors.inkMuted,
-  },
-  money: {
-    color: colors.forest,
-    fontWeight: '700',
-  },
-  moneySm: { fontSize: 14 },
-  moneyMd: { fontSize: 18 },
-  moneyLg: { fontSize: 24 },
-  moneyXl: { fontSize: 34, letterSpacing: -0.5 },
+  bodyMuted: { color: colors.inkMuted },
   btn: {
-    minHeight: 48,
-    borderRadius: 10,
+    minHeight: 52,
+    borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 16,
@@ -266,17 +196,12 @@ const styles = StyleSheet.create({
   btnGhost: { backgroundColor: 'transparent' },
   btnPressed: { opacity: 0.88 },
   btnDisabled: { opacity: 0.45 },
-  btnLabel: {
-    color: colors.white,
-    fontSize: 16,
-    fontWeight: '700',
-  },
+  btnLabel: { color: colors.white, fontSize: 16, fontWeight: '800' },
   btnLabelDark: { color: colors.forest },
-  btnLabelLight: { color: colors.white },
-  field: { marginBottom: 14 },
+  field: { marginBottom: 12 },
   fieldLabel: {
     fontSize: 13,
-    fontWeight: '600',
+    fontWeight: '700',
     color: colors.inkMuted,
     marginBottom: 6,
   },
@@ -290,48 +215,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: colors.ink,
   },
-  badge: {
-    alignSelf: 'flex-start',
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 6,
-  },
-  badgeText: {
-    fontSize: 12,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-    letterSpacing: 0.4,
-  },
-  banner: {
-    padding: 12,
-    borderRadius: 10,
-    marginBottom: 12,
-  },
-  bannerText: {
-    fontSize: 14,
-    lineHeight: 20,
-    fontWeight: '600',
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: colors.white,
-    borderRadius: 12,
-    padding: 14,
-    marginBottom: 10,
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-  rowPressed: { backgroundColor: colors.sandDark },
-  rowText: { flex: 1, paddingRight: 8 },
-  rowTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: colors.ink,
-  },
-  rowSub: {
-    marginTop: 4,
-    fontSize: 13,
-    color: colors.inkMuted,
-  },
+  banner: { padding: 12, borderRadius: 10, marginBottom: 10 },
+  bannerText: { fontSize: 14, lineHeight: 20, fontWeight: '700' },
 });

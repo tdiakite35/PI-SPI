@@ -1,11 +1,7 @@
 export {
-  listCollectibleAccounts,
-  isPersonalAccount,
-  PERSONAL_ACCOUNT_BLOCK_MESSAGE,
-  assertCollectibleAccount,
+  assertBusinessAccount,
+  listBusinessAccounts,
+  linkAccountAttempt,
+  revokeConsent,
 } from '@/services/vortex-pispi';
-
-export function consentDaysRemaining(expiresAt: string): number {
-  const ms = new Date(expiresAt).getTime() - Date.now();
-  return Math.max(0, Math.ceil(ms / (1000 * 60 * 60 * 24)));
-}
+export { PERSONAL_ACCOUNT_BLOCK_MESSAGE } from '@/types/smartpos';

@@ -1,10 +1,7 @@
-/**
- * QR Statique MPM — structure / stub.
- * Brief détaillé non reçu (tronqué après cinématique A).
- */
-export const QR_STATIC_STUB = {
-  title: 'QR Statique',
-  status: 'stub' as const,
-  message:
-    'Module préparé. La cinématique QR Statique sera complétée dès réception du brief détaillé (montant fixe, affichage permanent, réconciliation).',
-};
+/** Feature QR Statique MPM — VALIDATE / REJECT marchand. */
+export { StaticValidationModal } from '@/components/StaticValidationModal';
+export {
+  createStaticPaymentRequest,
+  merchantValidateStatic,
+  merchantRejectStatic,
+} from '@/services/vortex-pispi';

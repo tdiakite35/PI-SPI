@@ -1,56 +1,51 @@
 # SmartPOS Vortex
 
-Application d'encaissement marchand mobile — **T-LIA PAY** / **IKL PAYMENT SERVICES**  
-Cadre : expérimentation **LIF-BCEAO** · Côte d'Ivoire / Sénégal · **XOF (FCFA)**  
-Interop : **PI-SPI** (EMVCo MPM + CONOBAFI N° 1503:2021) · stubs **ISO 20022**
+Encaissement marchand mobile — **T-LIA PAY** / **IKL PAYMENT SERVICES**  
+Cadre : **LIF-BCEAO** · CI / SN · **XOF (FCFA)** · **PI-SPI** (EMVCo + CONOBAFI N° 1503:2021)
 
 ## Stack
 
-- Expo SDK 58 · React Native · TypeScript strict
-- Expo Router (`src/app/`)
-- Modules métier sous `src/features/` et services mock `src/services/vortex-pispi/`
+Expo SDK 58 · React Native · TypeScript strict · Expo Router (4 onglets)
 
-## Démarrage
+## Lancer
 
 ```bash
 npm install
 npm start
-# puis w (web) / a (Android) / i (iOS Expo Go)
-```
-
-Contrôles :
-
-```bash
 npm run typecheck
 ```
 
-## Organisation
+## Navigation (4 écrans)
 
-| Chemin | Rôle |
-|--------|------|
-| `src/features/pos-qr-dynamic/` | Cinématique A — QR Dynamique MPM |
-| `src/features/pos-qr-static/` | Stub QR Statique |
-| `src/features/merchant-accounts/` | Comptes pro, alias, consentement |
-| `src/features/transactions/` | Journal / reçus |
-| `src/features/merchant-management/` | Stub dashboard gérant |
-| `src/services/vortex-pispi/` | Mocks Plateforme Vortex, Hub PI-SPI, QR EMVCo, idempotence, webhooks |
-| `src/services/secure-store/` | Abstraction `expo-secure-store` (pas de secrets en dur) |
-| `src/types/`, `src/mocks/` | Types stricts + données XOF/UEMOA |
+| Onglet | Route | Rôle |
+|--------|-------|------|
+| Caisse | `/(tabs)` | Checkout QR Dynamique + Statique + file validation |
+| Journal | `/(tabs)/transactions` | Transactions + webhooks |
+| Comptes | `/(tabs)/accounts` | BUSINESS / PERSONAL, consentement, révocation |
+| Gérant | `/(tabs)/manager` | CA, terminaux, stock, fournisseurs, scénarios |
 
-## Cinématique A (livrée)
+## Organisation brief v2
 
-1. Saisie montant FCFA + libellé  
-2. Sélection compte BUSINESS/PRO + alias (PERSONAL bloqué)  
-3. Génération QR EMVCo / CONOBAFI  
-4. Simulation parcours payeur (SCA) → webhook confirmation  
-5. UI EN ATTENTE → CONFIRMÉ / ÉCHEC / EXPIRÉ + reçu + solde consolidé + journal  
+1. `src/types/smartpos.ts`
+2. `src/mocks/smartposMocks.ts`
+3. `src/services/vortex-pispi/qrCodec.ts` + `vortexPosService.ts`
+4. `src/context/SmartPosContext.tsx`
+5. Composants partagés (numpad, QR inspector, status badge, modal validation, reçu)
+6. Écrans + nav Expo Router
 
-## Lacunes (brief tronqué)
+## 5 scénarios de test
 
-- QR Statique détaillé : structure + écran stub uniquement  
-- Dashboard gérant complet : stub navigable  
-- Intégration Hub PI-SPI réelle : mocks locaux uniquement  
+1. QR Dynamique confirmé (SCA OK → SETTLEMENT_COMPLETED)
+2. Blocage compte PERSONAL
+3. QR Statique VALIDATE marchand
+4. QR Statique REJECT marchand
+5. Révocation consentement + webhook ASPSP `CONSENT_REVOKED`
 
-## Licence
+## Intégration Hub réelle (points d’ancrage)
 
-Projet expérimental — voir dépôt GitHub.
+Remplacer les mocks dans `vortexPosService.ts` / `qrCodec.ts` :
+
+- `POST /payments/dynamic` · `POST /payments/static/validate|reject`
+- `POST /revoke-consent` + webhooks ASPSP
+- Encodage/décodage EMVCo productif CONOBAFI 1503:2021
+- Idempotence via en-tête `Idempotency-Key` côté Hub Vortex / PI-SPI
