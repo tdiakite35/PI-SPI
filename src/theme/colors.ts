@@ -1,0 +1,23 @@
+/** Direction visuelle SmartPOS Vortex — vert forêt UEMOA / or discret. */
+export const colors = {
+  forest: '#0B3D2E',
+  forestDeep: '#06261D',
+  forestMuted: '#1A5C47',
+  gold: '#C4A35A',
+  goldSoft: '#E8D5A3',
+  sand: '#F3EDE2',
+  sandDark: '#E5D9C5',
+  ink: '#1A1A1A',
+  inkMuted: '#5A5A5A',
+  white: '#FFFFFF',
+  danger: '#B42318',
+  dangerSoft: '#FEE4E2',
+  success: '#067647',
+  successSoft: '#D1FADF',
+  warning: '#B54708',
+  warningSoft: '#FEF0C7',
+  pending: '#175CD3',
+  pendingSoft: '#D1E9FF',
+  border: '#D6CBB8',
+  overlay: 'rgba(6, 38, 29, 0.55)',
+} as const;
